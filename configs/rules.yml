@@ -1,0 +1,18 @@
+- id: SSH_FAILED_PASSWORD
+  description: "SSH failed password attempts"
+  severity: HIGH
+  files: ["/var/log/auth.log", "auth.log"]
+  pattern: '(?i)Failed password for .* from (?P<ip>[0-9\.]+)'
+  action: ["alert_console", "record_csv"]
+- id: UFW_BLOCK
+  description: "UFW blocked connection"
+  severity: MEDIUM
+  files: ["/var/log/ufw.log", "ufw.log"]
+  pattern: 'BLOCK.*SRC=(?P<ip>[0-9\.]+)'
+  action: ["record_csv"]
+- id: NGINX_5XX
+  description: "Nginx 5xx responses"
+  severity: LOW
+  files: ["nginx/access.log", "access.log", "nginx_access.log"]
+  pattern: '" (?P<status>[5][0-9]{2}) '
+  action: ["record_csv"]
